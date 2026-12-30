@@ -1,0 +1,87 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: dark;
+  font: 14px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #e6edf5;
+  background: #070c13;
+  --panel: #0e1622;
+  --line: #202e40;
+  --muted: #92a5bf;
+  --accent: #56cbff;
+  --mono: "Cascadia Mono", Consolas, monospace;
+}
+body, h1, h2, p { margin: 0; }
+button, input { font: inherit; color: inherit; border: 0; background: none; }
+button, summary { cursor: pointer; }
+button, header, .bar, .search, .session, summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+button { padding: 8px; border-radius: 6px; color: var(--muted); }
+button:disabled { cursor: wait; }
+button:hover, summary:hover { color: white; background: #162333; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#root { height: 100dvh; display: flex; flex-direction: column; }
+header { padding: 11px 20px; border-bottom: 1px solid var(--line); background: #101a28; }
+.logo { color: #061623; background: var(--accent); border-radius: 8px; padding: 5px; width: 30px; height: 30px; }
+h1 { margin-right: auto; font-size: 17px; letter-spacing: -.3px; }
+.status { font-size: 12px; margin-right: 6px; }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.online i { background: #34d399; }
+.offline i { background: #fb7185; }
+main { flex: 1; min-height: 0; display: flex; }
+aside, .terminal { min-width: 0; overflow: auto; }
+aside { background: var(--panel); }
+.sidebar { width: clamp(225px, 20vw, 320px); border-right: 1px solid var(--line); }
+.bar { height: 48px; border-bottom: 1px solid var(--line); background: #0c1420; }
+nav button { flex: 1; justify-content: center; height: 100%; border-radius: 0; }
+nav [aria-pressed="true"], .session {
+  color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+  background: #102338;
+}
+.host-list { padding: 14px 12px; }
+.search { color: var(--muted); border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; background: #080f19; }
+.search input { min-width: 0; width: 100%; color: white; outline: 0; }
+.search:focus-within { border-color: var(--accent); }
+summary { margin: 16px 0 5px; color: var(--muted); padding: 4px; font-size: 12px; }
+summary::-webkit-details-marker { display: none; }
+details:not([open]) summary svg { transform: rotate(-90deg); }
+details button { width: 100%; text-align: left; gap: 12px; padding: 9px 12px; color: #c5d2e2; }
+details [aria-pressed="true"] { color: var(--accent); background: #11314a; }
+small { display: block; color: var(--muted); font-size: 12px; }
+details small { font-family: var(--mono); }
+.terminal { flex: 1; }
+.session { height: 100%; padding: 0 19px; font: 14px var(--mono); }
+.screen { padding: 24px; font: 15px/1.9 var(--mono); overflow-wrap: anywhere; }
+.comment { color: var(--muted); margin-bottom: 18px; }
+.screen p { color: #b0c2d9; margin: 12px 0 24px; }
+.screen b { color: #52d6af; font-weight: 500; }
+.screen em { color: var(--accent); }
+.cursor { display: inline-block; width: .55em; height: 1.05em; background: var(--accent); vertical-align: middle; }
+.assistant { width: clamp(240px, 23vw, 390px); border-left: 1px solid var(--line); }
+h2 { padding: 0 18px; font-size: 14px; font-weight: 500; }
+.assistant svg { color: #b29af7; }
+.notice { padding: 30px 20px; overflow-wrap: anywhere; }
+.notice strong { display: block; margin: 12px 0 6px; font-weight: 500; }
+.notice p, .host-list p { font-size: 13px; color: var(--muted); margin-top: 8px; }
+@media (max-width: 900px) {
+  main { display: grid; grid-template-columns: 215px 1fr; grid-template-rows: 1fr auto; }
+  .sidebar { grid-row: 1 / 3; width: auto; }
+  .assistant { width: auto; border: 0; border-top: 1px solid var(--line); }
+  .notice { padding: 14px 18px; }
+  .notice svg { display: none; }
+  .notice strong { margin: 0; }
+}
+@media (max-width: 620px) {
+  header { padding: 8px; gap: 4px; }
+  h1 { font-size: 14px; }
+  .status { margin: 0; gap: 5px; padding: 5px; }
+  .status svg { display: none; }
+  main { display: block; overflow: auto; }
+  .sidebar { max-height: 35dvh; border: 0; }
+  nav { position: sticky; top: 0; }
+  .terminal { min-height: 42dvh; }
+  .screen { font-size: 13px; padding: 16px; }
+}

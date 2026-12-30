@@ -1,0 +1,40 @@
+schema_version: 1
+task_manifest: task.yaml
+
+# Schema, ownership, and prepare workflow live in schema-validation-rules.md#task-risk-profile-schema.
+change_ids: ["CHG-example"]
+source_bindings:
+  proposal: proposal.md
+  design_source:
+
+# Before high-risk confirmation use planned proposal case IDs, e.g. required_checks: ["T-001"].
+# See schema-validation-rules.md#mandatory-risk-checks.
+risks:
+  contract:
+    applies: false
+    evidence: TODO classify exported interface, protocol, CLI, event, and wire-format risk
+    required_checks: []
+  data:
+    applies: false
+    evidence: TODO classify persistence, schema, serialization, migration, and cache-key risk
+    required_checks: []
+  security:
+    applies: false
+    evidence: TODO classify authentication, authorization, privacy, secret, and trust-boundary risk
+    required_checks: []
+  runtime:
+    applies: false
+    evidence: TODO classify runtime, concurrency, lifecycle, retry, timeout, and integration risk
+    required_checks: []
+  build:
+    applies: false
+    evidence: TODO record confirmed material impact to dependency/build graph, supply-chain trust, produced artifacts, production defaults/feature rollout, release/deployment, compatibility, or rollback; path/category matches alone are screening signals
+    required_checks: []
+  ui:
+    applies: false
+    evidence: TODO classify UI, navigation, accessibility, localization, and user-workflow risk
+    required_checks: []
+  harness:
+    applies: false
+    evidence: TODO classify harness, process-rule, checker, and test-infrastructure risk
+    required_checks: []

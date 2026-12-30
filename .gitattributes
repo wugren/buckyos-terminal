@@ -1,0 +1,2 @@
+/test-run.sh text eol=lf
+/test-run.bat text eol=crlf

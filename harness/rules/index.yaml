@@ -1,0 +1,190 @@
+schema_version: 1
+rules:
+  - id: task-entry-gate
+    file: harness/rules/task-entry-gate-rules.md
+    activation: bootstrap
+    tiers: [standard, high-risk]
+    stages: []
+    triggers: []
+    path_patterns: []
+  - id: github-issue-creation
+    file: harness/rules/github-issue-creation-rules.md
+    activation: trigger
+    tiers: [standard, high-risk]
+    stages: [general, proposal, design, implementation, testing, acceptance]
+    triggers: [comment-github-issue, create-github-issue, file-github-issue, github-issue-comment, github-issue-creation, github-issue-reply, open-github-issue, publish-github-issue, reply-github-issue, submit-github-issue]
+    path_patterns: []
+  - id: proposal-document
+    file: harness/rules/proposal-doc-rules.md
+    activation: stage
+    tiers: [standard, high-risk]
+    stages: [proposal]
+    triggers: []
+    path_patterns: []
+  - id: design-document
+    file: harness/rules/design-doc-rules.md
+    activation: stage
+    tiers: [high-risk]
+    stages: [design]
+    triggers: []
+    path_patterns: []
+  - id: implementation
+    file: harness/rules/implementation-rules.md
+    activation: stage
+    tiers: [high-risk]
+    stages: [implementation]
+    triggers: []
+    path_patterns: []
+  - id: testing-document
+    file: harness/rules/testing-doc-rules.md
+    activation: stage
+    tiers: [high-risk]
+    stages: [testing]
+    triggers: []
+    path_patterns: []
+  - id: test-design
+    file: harness/rules/test-design-rules.md
+    activation: stage
+    tiers: [standard, high-risk]
+    stages: [proposal]
+    triggers: []
+    path_patterns: []
+  - id: unified-test-entry
+    file: harness/rules/unified-test-entry-rules.md
+    activation: stage
+    tiers: [high-risk]
+    stages: [testing]
+    triggers: []
+    path_patterns: []
+  - id: acceptance-task
+    file: harness/rules/acceptance-task-rules.md
+    activation: stage
+    tiers: [high-risk]
+    stages: [acceptance]
+    triggers: []
+    path_patterns: []
+  - id: acceptance-review
+    file: harness/rules/acceptance-review-rules.md
+    activation: stage
+    tiers: [high-risk]
+    stages: [acceptance]
+    triggers: []
+    path_patterns: []
+  - id: schema-validation
+    file: harness/rules/schema-validation-rules.md
+    activation: stage
+    tiers: [high-risk]
+    stages: [proposal, design, implementation, testing, acceptance]
+    triggers: []
+    path_patterns: []
+  - id: quality-gate
+    file: harness/rules/quality-gate-rules.md
+    activation: stage
+    tiers: [high-risk]
+    stages: [proposal, design, implementation, testing, acceptance]
+    triggers: []
+    path_patterns: []
+  - id: task-execution
+    file: harness/rules/task-execution-rules.md
+    activation: always
+    tiers: [standard, high-risk]
+    stages: [general, proposal, design, implementation, testing, acceptance]
+    triggers: []
+    path_patterns: []
+  - id: screen-contract-protocol
+    file: harness/rules/triggers/contract-protocol-screening.md
+    activation: trigger
+    tiers: [standard, high-risk]
+    stages: [general, proposal]
+    triggers: [api, cli, contract, contract-protocol, event, interface, message, protocol, rpc, wire-format]
+    path_patterns: ["**/cli/**"]
+    path_tokens: [api, proto, protocol, protobuf, openapi]
+  - id: trigger-contract-protocol
+    file: harness/rules/triggers/contract-protocol.md
+    activation: trigger
+    tiers: [high-risk]
+    stages: [design, implementation, testing, acceptance]
+    match_from: screen-contract-protocol
+  - id: screen-data-schema
+    file: harness/rules/triggers/data-schema-screening.md
+    activation: trigger
+    tiers: [standard, high-risk]
+    stages: [general, proposal]
+    triggers: [cache-key, data, data-schema, database, migration, persistence, schema, serialization, storage]
+    path_patterns: ["**/db/**", "**/database/**", "**/storage/**"]
+    path_tokens: [migration, migrations, schema, schemas]
+  - id: trigger-data-schema
+    file: harness/rules/triggers/data-schema.md
+    activation: trigger
+    tiers: [high-risk]
+    stages: [design, implementation, testing, acceptance]
+    match_from: screen-data-schema
+  - id: screen-security
+    file: harness/rules/triggers/security-screening.md
+    activation: trigger
+    tiers: [standard, high-risk]
+    stages: [general, proposal]
+    triggers: [auth, authentication, authorization, encryption, identity, permission, privacy, secret, security, token]
+    path_patterns: ["**/identity/**", "**/security/**"]
+    path_tokens: [auth, authentication, authorization, oauth, oauth2, permission, permissions, secret, secrets, token, tokens]
+  - id: trigger-security
+    file: harness/rules/triggers/security.md
+    activation: trigger
+    tiers: [high-risk]
+    stages: [design, implementation, testing, acceptance]
+    match_from: screen-security
+  - id: screen-runtime-integration
+    file: harness/rules/triggers/runtime-integration-screening.md
+    activation: trigger
+    tiers: [standard, high-risk]
+    stages: [general, proposal]
+    triggers: [background-job, concurrency, distributed, integration, lifecycle, network, retry, runtime, runtime-integration, scheduler, timeout]
+    path_patterns: ["**/worker/**"]
+    path_tokens: [integration, runtime, scheduler]
+  - id: trigger-runtime-integration
+    file: harness/rules/triggers/runtime-integration.md
+    activation: trigger
+    tiers: [high-risk]
+    stages: [design, implementation, testing, acceptance]
+    match_from: screen-runtime-integration
+  - id: screen-build-config-deployment
+    file: harness/rules/triggers/build-config-deployment-screening.md
+    activation: trigger
+    tiers: [standard, high-risk]
+    stages: [general, proposal]
+    triggers: [build, build-config-deployment, config, dependency, deployment, environment, feature-flag, packaging, release]
+    path_patterns: [".github/workflows/**", "**/.github/workflows/**", "**/scripts/**", "Cargo.toml", "Cargo.lock", "package.json", "pyproject.toml", "**/Cargo.toml", "**/Cargo.lock", "**/package.json", "**/pyproject.toml"]
+    path_tokens: [config, configuration, tsconfig, deploy, deployment]
+  - id: trigger-build-config-deployment
+    file: harness/rules/triggers/build-config-deployment.md
+    activation: trigger
+    tiers: [high-risk]
+    stages: [design, implementation, testing, acceptance]
+    match_from: screen-build-config-deployment
+  - id: screen-ui-workflow
+    file: harness/rules/triggers/ui-workflow-screening.md
+    activation: trigger
+    tiers: [standard, high-risk]
+    stages: [general, proposal]
+    triggers: [accessibility, frontend, localization, navigation, presentation, ui, ui-workflow, user-workflow]
+    path_patterns: ["**/frontend/**", "**/ui/**", "**/web/**", "docs/原型/**"]
+    path_tokens: [component, components, page, pages, view, views]
+  - id: trigger-ui-workflow
+    file: harness/rules/triggers/ui-workflow.md
+    activation: trigger
+    tiers: [high-risk]
+    stages: [design, implementation, testing, acceptance]
+    match_from: screen-ui-workflow
+  - id: screen-harness-process
+    file: harness/rules/triggers/harness-process-screening.md
+    activation: trigger
+    tiers: [standard, high-risk]
+    stages: [general, proposal]
+    triggers: [harness, harness-process, process, rule, test-infrastructure]
+    path_patterns: ["AGENTS.md", "harness/**", "skills/**", "**/AGENTS.md"]
+  - id: trigger-harness-process
+    file: harness/rules/triggers/harness-process.md
+    activation: trigger
+    tiers: [high-risk]
+    stages: [design, implementation, testing, acceptance]
+    match_from: screen-harness-process

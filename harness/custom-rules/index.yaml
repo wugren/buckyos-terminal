@@ -1,0 +1,9 @@
+schema_version: 1
+rules:
+  - id: buckyos-terminal-prototype
+    file: harness/custom-rules/prototype.md
+    activation: trigger
+    tiers: [standard, high-risk]
+    stages: [general, proposal, design, implementation, testing, acceptance]
+    triggers: [terminal-prototype]
+    path_patterns: ["docs/原型/**"]

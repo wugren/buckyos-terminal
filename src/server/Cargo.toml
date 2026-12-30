@@ -1,0 +1,10 @@
+[package]
+name = "buckyos-terminal"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+mime_guess = "2"
+sfo-http = { version = "0.9.0", features = ["hyper"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "fs"] }

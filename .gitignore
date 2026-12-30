@@ -1,0 +1,7 @@
+.harness/
+.venv/
+__pycache__/
+/dist/
+/src/frontend/node_modules/
+/src/frontend/dist/
+/src/server/target/
